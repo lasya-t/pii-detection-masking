@@ -30,8 +30,12 @@ def card(rng) -> str:
     return " ".join(d[i:i + 4] for i in range(0, 16, 4))
 
 
+AREA_CODES = [215, 267, 445, 610, 484, 856, 302, 717, 412, 609]  # real, assigned codes around Philadelphia
+
+
 def phone(rng) -> str:
-    a, b, c = rng.randint(201, 989), rng.randint(200, 999), rng.randint(1000, 9999)
+    # random area codes are mostly unassigned, and libphonenumber (behind presidio) rightly rejects them
+    a, b, c = rng.choice(AREA_CODES), rng.randint(201, 989), rng.randint(1000, 9999)
     return rng.choice([f"({a}) {b}-{c}", f"{a}-{b}-{c}", f"+1 {a} {b} {c}"])
 
 
