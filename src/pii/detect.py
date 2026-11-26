@@ -15,7 +15,7 @@ ENTITIES = ["PERSON", "PHONE_NUMBER", "EMAIL_ADDRESS", "CREDIT_CARD", "US_SSN", 
             "ACCOUNT_NUMBER", "ADDRESS"]
 
 REGEXES = {
-    "EMAIL_ADDRESS": r"[\w.+-]+@[\w-]+\.[\w.]+",
+    "EMAIL_ADDRESS": r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+",
     "PHONE_NUMBER": r"(?:\+1 )?\(?\b\d{3}\)?[ -]\d{3}[ -]\d{4}\b",
     "US_SSN": r"\b\d{3}-\d{2}-\d{4}\b",
     "CREDIT_CARD": r"\b(?:\d{4}[ -]?){3}\d{4}\b",
